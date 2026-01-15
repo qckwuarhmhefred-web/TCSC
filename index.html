@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCTU - TSCS Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <h2 class="logo">TSCS</h2>
+            <ul class="nav-links">
+                <li class="active" onclick="showView('dashboard')">Dashboard</li>
+                <li onclick="showView('courses')">Courses</li>
+                <li onclick="showView('assignments')">Assignments</li>
+                <li onclick="showView('messages')">Messages</li>
+                <li class="logout" onclick="location.reload()">Logout</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            
+            <section id="dashboard" class="view">
+                <h1>Upcoming Deadlines</h1>
+                <div class="card shadow">
+                    <table>
+                        <thead><tr><th>Name</th><th>Date</th></tr></thead>
+                        <tbody>
+                            <tr><td>Homework 3</td><td>2026-01-20</td></tr>
+                            <tr><td>Problem Set 5</td><td>2026-01-22</td></tr>
+                            <tr><td>Essay Draft</td><td>2026-01-25</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Announcements</h3>
+                <div class="card announcement-list">
+                    <p>• Campus will be closed on Monday for maintenance</p>
+                    <p>• New course materials are now available in the portal</p>
+                    <p>• Mid-term examination schedule has been released</p>
+                </div>
+            </section>
+
+            <section id="courses" class="view hidden">
+                <h1>My Enrolled Courses</h1>
+                <div class="grid">
+                    <div class="card course-card">
+                        <h3>System Analysis and Design</h3>
+                        <p>Code: CSSD234 | Room: B204</p>
+                        <button class="btn-primary">View Materials</button>
+                    </div>
+                    <div class="card course-card">
+                        <h3>Data Communication</h3>
+                        <p>Code: DC201 | Room: C102</p>
+                        <button class="btn-primary">View Materials</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="assignments" class="view hidden">
+                <h1>Assignments > Database Project</h1>
+                <div class="assignment-split">
+                    <div class="card">
+                        <p><strong>Description:</strong> Build TSCS prototype</p>
+                        <p><strong>Course:</strong> CSSD234</p>
+                        <p><strong>Due:</strong> 20 Jan</p>
+                        <button class="btn-primary">Download Brief.pdf</button>
+                    </div>
+                    <div class="card">
+                        <div class="drop-zone">Upload your file</div>
+                        <textarea placeholder="Add comment (optional)"></textarea>
+                        <button class="btn-success">Submit Assignment</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="messages" class="view hidden">
+                <h1>Messages</h1>
+                <div class="card msg-container">
+                    <div class="msg-list">
+                        <p><strong>Lecturer Augustine:</strong> "Please remember to submit..."</p>
+                        <p><strong>Admin:</strong> "Your registration is complete."</p>
+                    </div>
+                    <div class="msg-input">
+                        <input type="text" placeholder="Type a message to your teacher...">
+                        <button class="btn-primary">Send</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+<section id="assignments" class="view hidden">
+    <h1>Assignments > Database Project</h1>
+    <form action="SubmitAssignmentServlet" method="POST" enctype="multipart/form-data">
+        <div class="assignment-split">
+            <div class="card">
+                <p><strong>Course:</strong> CSSD234</p>
+                <button type="button" class="btn-primary">Download Brief.pdf</button>
+            </div>
+            <div class="card">
+                <input type="file" name="assignmentFile" required>
+                <textarea name="studentComment" placeholder="Add comment (optional)"></textarea>
+                <button type="submit" class="btn-success">Submit Assignment</button>
+            </div>
+        </div>
+    </form>
+</section>
+    <script>
+        function showView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            // Show selected view
+            document.getElementById(viewId).classList.remove('hidden');
+            
+            // Update Sidebar Active state
+            document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

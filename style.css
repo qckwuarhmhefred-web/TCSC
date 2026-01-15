@@ -1,0 +1,43 @@
+:root {
+    --gctu-blue: #1a43bf;
+    --bg-light: #f4f7f6;
+    --text-dark: #333;
+    --white: #ffffff;
+}
+
+body { font-family: 'Inter', sans-serif; margin: 0; background-color: var(--bg-light); color: var(--text-dark); }
+.app-container { display: flex; height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 260px; background: var(--white); border-right: 1px solid #ddd; padding: 20px; }
+.logo { color: var(--gctu-blue); font-size: 28px; margin-bottom: 40px; }
+.nav-links { list-style: none; padding: 0; }
+.nav-links li { padding: 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 5px; }
+.nav-links li:hover { background: #f0f2f5; }
+.nav-links li.active { background: #f0f2f5; color: var(--gctu-blue); font-weight: bold; }
+.logout { color: #ff4d4d; margin-top: 50px; }
+
+/* Main Content */
+.main-content { flex: 1; padding: 40px; overflow-y: auto; }
+.view { animation: fadeIn 0.4s ease; }
+.hidden { display: none; }
+
+.card { background: var(--white); padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+/* Dashboard Table */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: #888; padding-bottom: 10px; }
+td { padding: 12px 0; border-bottom: 1px solid #eee; }
+
+/* Assignment Specifics */
+.assignment-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.drop-zone { border: 2px dashed #ccc; padding: 40px; text-align: center; border-radius: 8px; color: #777; margin-bottom: 15px; }
+textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+
+/* Buttons */
+button { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn-primary { background: var(--gctu-blue); color: white; }
+.btn-success { background: #28a745; color: white; width: 100%; margin-top: 10px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
